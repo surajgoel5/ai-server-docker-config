@@ -43,10 +43,15 @@ RUN set -eux; \
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
 # --- Agents (update by rebuilding the image) ---------------------------------
+# Separate layers so a failure shows which tool broke.
 RUN echo "agents refresh: ${AGENTS_REFRESH}" \
-    && npm install -g \
-        @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
-        @opencode/cli@${OPENCODE_VERSION} \
+    && npm install -g @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
+    && claude --version
+# OpenCode 2 ships a native binary; x86-64 CPUs need SSE4.2 + POPCNT
+RUN echo "agents refresh: ${AGENTS_REFRESH}" \
+    && grep -m1 '^flags' /proc/cpuinfo | grep -qw sse4_2 || echo "WARNING: CPU lacks SSE4.2 (common with VM CPU type kvm64/qemu64)" \
+    ; npm install -g --foreground-scripts @opencode/cli@${OPENCODE_VERSION} \
+    && opencode --version \
     && npm cache clean --force
 ENV DISABLE_AUTOUPDATER=1
 
