@@ -59,7 +59,11 @@ ARG AGENTS_REFRESH=0
 ARG CLAUDE_CODE_VERSION=latest
 RUN echo "agents refresh: ${AGENTS_REFRESH}" \
     && npm install -g @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
-    && claude --version
+    && claude --version \
+    && (npm install -g @agentclientprotocol/claude-agent-acp \
+        || echo "WARNING: claude-agent-acp not installed; @Claude in JupyterLab unavailable")
+# Make the ACP adapter (JupyterLab @Claude) use this Claude Code and its login
+ENV CLAUDE_CODE_EXECUTABLE=/usr/local/bin/claude
 
 # @opencode/cli = OpenCode 2 (Claude Agent provider; x86-64 needs SSE4.2 + POPCNT)
 # opencode-ai   = OpenCode 1 (runs on any CPU)

@@ -13,6 +13,9 @@ jupyterlab
 ipykernel
 ipywidgets
 jupytext
+jupyter-ai          # agent chat in JupyterLab (@Claude, @OpenCode via ACP) + Jupyter MCP server
+jupyterlab-git      # git sidebar
+jupyterlab-latex    # compile .tex and preview the PDF inside JupyterLab
 
 # LLM clients
 anthropic
