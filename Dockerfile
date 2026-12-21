@@ -8,6 +8,8 @@ ARG GID=1000
 ARG TEX_PROFILE=standard
 ARG CLAUDE_CODE_VERSION=latest
 ARG OPENCODE_VERSION=latest
+# @opencode/cli = OpenCode 2 (Claude Agent provider) | opencode-ai = OpenCode 1 (runs on any CPU)
+ARG OPENCODE_PACKAGE=@opencode/cli
 # Change this value (e.g. today's date) to force a fresh install of the agents
 ARG AGENTS_REFRESH=0
 
@@ -50,7 +52,7 @@ RUN echo "agents refresh: ${AGENTS_REFRESH}" \
 # OpenCode 2 ships a native binary; x86-64 CPUs need SSE4.2 + POPCNT
 RUN echo "agents refresh: ${AGENTS_REFRESH}" \
     && grep -m1 '^flags' /proc/cpuinfo | grep -qw sse4_2 || echo "WARNING: CPU lacks SSE4.2 (common with VM CPU type kvm64/qemu64)" \
-    ; npm install -g --foreground-scripts @opencode/cli@${OPENCODE_VERSION} \
+    ; npm install -g --foreground-scripts ${OPENCODE_PACKAGE}@${OPENCODE_VERSION} \
     && opencode --version \
     && npm cache clean --force
 ENV DISABLE_AUTOUPDATER=1

@@ -11,6 +11,7 @@ services:
         UID: ${UID:-1000}
         GID: ${GID:-1000}
         TEX_PROFILE: ${TEX_PROFILE:-standard}
+        OPENCODE_PACKAGE: ${OPENCODE_PACKAGE:-@opencode/cli}
         OPENCODE_VERSION: ${OPENCODE_VERSION:-latest}
         CLAUDE_CODE_VERSION: ${CLAUDE_CODE_VERSION:-latest}
         AGENTS_REFRESH: ${AGENTS_REFRESH:-0}
