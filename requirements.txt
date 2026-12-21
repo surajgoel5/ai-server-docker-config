@@ -1,0 +1,20 @@
+# Baked into /opt/venv. Edit and rebuild, or `uv pip install x` inside the container.
+numpy
+scipy
+pandas
+matplotlib
+seaborn
+tqdm
+requests
+python-dotenv
+
+# Notebooks
+jupyterlab
+ipykernel
+ipywidgets
+jupytext
+
+# LLM clients
+anthropic
+openai
+litellm

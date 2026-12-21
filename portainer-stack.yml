@@ -1,0 +1,35 @@
+# Portainer > Stacks > Add stack > Web editor.
+# Builds directly from the private GitHub repo. Set the variables from .env.example,
+# plus GITHUB_TOKEN (fine-grained, read-only "Contents" on this repo).
+name: ai-server
+
+services:
+  workspace:
+    build:
+      context: https://${GITHUB_TOKEN:?set GITHUB_TOKEN}@github.com/surajgoel5/ai-server-docker-config.git#main
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+        TEX_PROFILE: ${TEX_PROFILE:-standard}
+    image: ai-server:latest
+    container_name: ai-server
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    environment:
+      OPENCODE_PASSWORD: ${OPENCODE_PASSWORD:?set OPENCODE_PASSWORD}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      GH_TOKEN: ${GH_TOKEN:-}
+      GIT_USER_NAME: ${GIT_USER_NAME:-}
+      GIT_USER_EMAIL: ${GIT_USER_EMAIL:-}
+    volumes:
+      - ${WORKSPACE_DIR:?set WORKSPACE_DIR to an absolute host path}:/workspace
+      - home:/home/dev
+    ports:
+      - "${OPENCODE_BIND:-0.0.0.0}:${OPENCODE_PORT:-4096}:4096"
+
+volumes:
+  home:
