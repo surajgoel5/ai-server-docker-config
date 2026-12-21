@@ -26,6 +26,7 @@ services:
         UID: ${UID:-1000}
         GID: ${GID:-1000}
         TEX_PROFILE: ${TEX_PROFILE:-standard}   # none | standard | full
+        AGENTS_REFRESH: ${AGENTS_REFRESH:-0}    # bump to update OpenCode/Claude Code
     image: ai-server:latest
     container_name: ai-server
     restart: unless-stopped
@@ -59,4 +60,5 @@ Local build instead: clone the repo, copy `.env.example` to `.env`, run `docker 
 
 - Agents only see `/workspace` and the `home` volume.
 - Keep port 4096 on LAN or VPN only.
-- Update agents by rebuilding the stack.
+- Update agents: set `AGENTS_REFRESH` to a new value (e.g. the date), then redeploy the stack.
+- Claude subscription in OpenCode: `docker exec -it ai-server claude auth login`, then `docker exec -it ai-server opencode auth login claude-agent`.

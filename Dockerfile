@@ -8,6 +8,8 @@ ARG GID=1000
 ARG TEX_PROFILE=standard
 ARG CLAUDE_CODE_VERSION=latest
 ARG OPENCODE_VERSION=latest
+# Change this value (e.g. today's date) to force a fresh install of the agents
+ARG AGENTS_REFRESH=0
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
@@ -41,7 +43,8 @@ RUN set -eux; \
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
 # --- Agents (update by rebuilding the image) ---------------------------------
-RUN npm install -g \
+RUN echo "agents refresh: ${AGENTS_REFRESH}" \
+    && npm install -g \
         @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
         opencode-ai@${OPENCODE_VERSION} \
     && npm cache clean --force
