@@ -6,6 +6,7 @@ services:
   workspace:
     build:
       context: .
+      network: host   # build with host networking (avoids Docker bridge DNS/MTU issues)
       args:
         UID: ${UID:-1000}
         GID: ${GID:-1000}

@@ -7,6 +7,7 @@ services:
   workspace:
     build:
       context: https://${GITHUB_TOKEN:?set GITHUB_TOKEN}@github.com/surajgoel5/ai-server-docker-config.git#main
+      network: host   # build with host networking (avoids Docker bridge DNS/MTU issues)
       args:
         UID: ${UID:-1000}
         GID: ${GID:-1000}
