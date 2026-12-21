@@ -4,14 +4,13 @@ Container with OpenCode, Claude Code, Python (uv), Git and LaTeX.
 
 ## Deploy (Portainer)
 
-**Repository stack**
-- URL: `https://github.com/surajgoel5/ai-server-docker-config`
-- Reference: `refs/heads/main`
-- Compose path: `docker-compose.yml`
-- Authentication: on (GitHub token, read-only)
-- Environment variables: see `.env.example`
+The image is built by GitHub Actions on every push to `main` (and weekly, to refresh the agents) and pushed to `ghcr.io/surajgoel5/ai-server-docker-config` (private).
 
-**Web editor:** paste `portainer-stack.yml` and set the same variables plus `GITHUB_TOKEN`.
+1. Portainer > Registries > Add > Custom: `ghcr.io`, user `surajgoel5`, password = GitHub token with `read:packages`.
+2. Stacks > Add stack > Web editor: paste `portainer-stack.yml`, set variables from `.env.example`.
+3. To update: Actions > build-image > Run workflow (or push), then Stack > Update with "Re-pull image" on.
+
+Building on the server instead: use `docker-compose.yml` (Repository stack or `docker compose up -d --build`).
 
 ## Compose example
 
@@ -20,15 +19,8 @@ name: ai-server
 
 services:
   workspace:
-    build:
-      context: https://${GITHUB_TOKEN}@github.com/surajgoel5/ai-server-docker-config.git#main
-      args:
-        UID: ${UID:-1000}
-        GID: ${GID:-1000}
-        TEX_PROFILE: ${TEX_PROFILE:-standard}   # none | standard | full
-        AGENTS_REFRESH: ${AGENTS_REFRESH:-0}    # bump to update OpenCode/Claude Code
-    image: ai-server:latest
-    pull_policy: build   # always build locally, never pull from a registry
+    image: ghcr.io/surajgoel5/ai-server-docker-config:latest
+    pull_policy: always
     container_name: ai-server
     restart: unless-stopped
     tty: true
@@ -47,7 +39,7 @@ volumes:
   home:
 ```
 
-Local build instead: clone the repo, copy `.env.example` to `.env`, run `docker compose up -d --build`.
+The prebuilt image uses UID/GID 1000 and LaTeX `standard`. Change these via a server-side build or the workflow inputs.
 
 ## Use
 

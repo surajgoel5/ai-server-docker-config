@@ -1,23 +1,13 @@
 # Portainer > Stacks > Add stack > Web editor.
-# Builds directly from the private GitHub repo. Set the variables from .env.example,
-# plus GITHUB_TOKEN (fine-grained, read-only "Contents" on this repo).
+# Uses the image built by GitHub Actions (.github/workflows/build.yml).
+# One-time: Portainer > Registries > Add > Custom: ghcr.io, user surajgoel5,
+# password = GitHub token with read:packages.
 name: ai-server
 
 services:
   workspace:
-    build:
-      context: https://${GITHUB_TOKEN:?set GITHUB_TOKEN}@github.com/surajgoel5/ai-server-docker-config.git#main
-      network: host   # build with host networking (avoids Docker bridge DNS/MTU issues)
-      args:
-        UID: ${UID:-1000}
-        GID: ${GID:-1000}
-        TEX_PROFILE: ${TEX_PROFILE:-standard}
-        OPENCODE_PACKAGE: ${OPENCODE_PACKAGE:-@opencode/cli}
-        OPENCODE_VERSION: ${OPENCODE_VERSION:-latest}
-        CLAUDE_CODE_VERSION: ${CLAUDE_CODE_VERSION:-latest}
-        AGENTS_REFRESH: ${AGENTS_REFRESH:-0}
-    image: ai-server:latest
-    pull_policy: build   # always build locally, never pull from a registry
+    image: ghcr.io/surajgoel5/ai-server-docker-config:latest
+    pull_policy: always
     container_name: ai-server
     restart: unless-stopped
     tty: true
