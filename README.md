@@ -28,6 +28,7 @@ services:
         TEX_PROFILE: ${TEX_PROFILE:-standard}   # none | standard | full
         AGENTS_REFRESH: ${AGENTS_REFRESH:-0}    # bump to update OpenCode/Claude Code
     image: ai-server:latest
+    pull_policy: build   # always build locally, never pull from a registry
     container_name: ai-server
     restart: unless-stopped
     tty: true

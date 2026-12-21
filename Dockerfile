@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# AI workspace: OpenCode + Claude Code + Python (uv) + Git + LaTeX
+# AI workspace: OpenCode 2 + Claude Code + Python (uv) + Git + LaTeX
 FROM node:22-bookworm-slim
 
 ARG UID=1000
@@ -46,7 +46,7 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 RUN echo "agents refresh: ${AGENTS_REFRESH}" \
     && npm install -g \
         @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
-        opencode-ai@${OPENCODE_VERSION} \
+        @opencode/cli@${OPENCODE_VERSION} \
     && npm cache clean --force
 ENV DISABLE_AUTOUPDATER=1
 
